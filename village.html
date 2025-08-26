@@ -1,0 +1,893 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY VIILAGE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #1a1a2e;
+            overflow-x: hidden;
+            color: #f4f4f4;
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 46, 0.7), 
+                rgba(139, 69, 19, 0.6), 
+                rgba(184, 134, 11, 0.5));
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #e8ddc0;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 1s forwards;
+        }
+
+        .start-journey {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #8b4513, #d4af37);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 1.5s forwards;
+        }
+
+        .start-journey:hover {
+            background: linear-gradient(135deg, #d4af37, #8b4513);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .journey-container {
+            position: relative;
+            width: 100%;
+            background: linear-gradient(to bottom, 
+                #1a1a2e 0%, 
+                #16213e 25%, 
+                #0f3460 50%, 
+                #533483 75%, 
+                #8b4513 100%);
+            min-height: 800vh;
+        }
+
+        .car {
+            position: fixed;
+            width: 120px;
+            height: 60px;
+            z-index: 100;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+            display: none;
+        }
+
+        .car-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff4757, #ff3838, #ff6348);
+            border-radius: 15px 15px 8px 8px;
+            position: relative;
+            animation: carBounce 2s ease-in-out infinite;
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.3);
+        }
+
+        @keyframes carBounce {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.02); }
+        }
+
+        .car-body::before {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 30px;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            border-radius: 8px;
+            top: 8px;
+            left: 15px;
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.3);
+        }
+
+        .car-body::after {
+            content: '🚗';
+            position: absolute;
+            font-size: 2rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .wheel {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle, #2d3436, #636e72);
+            border-radius: 50%;
+            bottom: -11px;
+            animation: wheelSpin 0.8s linear infinite;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .wheel::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ddd;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .wheel.front { right: 15px; }
+        .wheel.back { left: 15px; }
+
+        @keyframes wheelSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .place {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 60px;
+            margin: 50px 0;
+        }
+
+        .place:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .place-content {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 60px;
+            opacity: 0;
+            transform: translateY(80px) scale(0.8);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+        }
+
+        .place-content.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .place-image {
+            width: 450px;
+            height: 350px;
+            border-radius: 25px;
+            object-fit: cover;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            transition: all 0.4s ease;
+            border: 5px solid rgba(255,255,255,0.2);
+        }
+
+        .place-image:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.5);
+        }
+
+        .place-title {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.6);
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .place-description {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.8;
+            background: rgba(0,0,0,0.3);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .place-highlights {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .highlight-tag {
+            padding: 8px 16px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: white;
+            font-weight: bold;
+            animation: tagPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes tagPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 25s linear infinite;
+            font-size: 2.5rem;
+        }
+
+        @keyframes float {
+            0% { 
+                transform: translateY(100vh) rotate(0deg) scale(0.5); 
+                opacity: 0;
+            }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% { 
+                transform: translateY(-100px) rotate(360deg) scale(1.2); 
+                opacity: 0;
+            }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            background: rgba(0,0,0,0.2);
+            padding: 15px 8px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            width: 6px;
+            height: 250px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 100%;
+            background: linear-gradient(to bottom, #ff6b6b, #4ecdc4, #45b7d1);
+            border-radius: 3px;
+            transition: height 0.3s ease;
+            height: 0%;
+            box-shadow: 0 0 20px rgba(255,107,107,0.5);
+        }
+
+        .weather-widget {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            backdrop-filter: blur(10px);
+            z-index: 50;
+            animation: widgetFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes widgetFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .fun-facts {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            max-width: 300px;
+            z-index: 50;
+            transform: translateX(-120%);
+            transition: transform 0.5s ease;
+        }
+
+        .fun-facts.show {
+            transform: translateX(0);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            animation: particleFloat 15s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .place { 
+                padding: 60px 25px; 
+                flex-direction: column !important; 
+                min-height: 80vh;
+            }
+            .place-content { margin: 25px 0; max-width: 100%; }
+            .place-image { width: 320px; height: 240px; }
+            .place-title { font-size: 2.2rem; }
+            .place-description { font-size: 1rem; padding: 20px; }
+            .car { width: 80px; height: 40px; }
+            .scroll-indicator { right: 15px; }
+            .weather-widget, .fun-facts { 
+                position: relative; 
+                margin: 10px; 
+                transform: none !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"><div class="particle" style="left: 39.9217%; animation-delay: 10.8016s; animation-duration: 14.2667s;"></div><div class="particle" style="left: 55.6352%; animation-delay: 14.3909s; animation-duration: 10.1401s;"></div><div class="particle" style="left: 52.0039%; animation-delay: 12.8221s; animation-duration: 14.634s;"></div><div class="particle" style="left: 27.3041%; animation-delay: 5.08558s; animation-duration: 10.1439s;"></div><div class="particle" style="left: 52.1178%; animation-delay: 3.6527s; animation-duration: 12.8728s;"></div><div class="particle" style="left: 18.8035%; animation-delay: 11.6743s; animation-duration: 19.8254s;"></div><div class="particle" style="left: 65.5594%; animation-delay: 2.63073s; animation-duration: 18.7769s;"></div><div class="particle" style="left: 2.44902%; animation-delay: 9.6174s; animation-duration: 15.1485s;"></div><div class="particle" style="left: 45.9577%; animation-delay: 13.9536s; animation-duration: 15.6777s;"></div><div class="particle" style="left: 59.1339%; animation-delay: 7.55379s; animation-duration: 11.8628s;"></div><div class="particle" style="left: 79.6559%; animation-delay: 10.7999s; animation-duration: 18.1844s;"></div><div class="particle" style="left: 68.2981%; animation-delay: 9.88587s; animation-duration: 15.2133s;"></div><div class="particle" style="left: 68.1478%; animation-delay: 4.96143s; animation-duration: 18.2902s;"></div><div class="particle" style="left: 9.78251%; animation-delay: 10.4855s; animation-duration: 15.5705s;"></div><div class="particle" style="left: 95.2393%; animation-delay: 12.651s; animation-duration: 18.687s;"></div><div class="particle" style="left: 43.6994%; animation-delay: 5.44327s; animation-duration: 17.0389s;"></div><div class="particle" style="left: 2.36478%; animation-delay: 11.588s; animation-duration: 18.6615s;"></div><div class="particle" style="left: 82.0787%; animation-delay: 3.79806s; animation-duration: 11.3984s;"></div><div class="particle" style="left: 8.76914%; animation-delay: 1.23598s; animation-duration: 12.4856s;"></div><div class="particle" style="left: 84.4747%; animation-delay: 0.00533206s; animation-duration: 18.0336s;"></div><div class="particle" style="left: 85.6487%; animation-delay: 12.3229s; animation-duration: 19.6163s;"></div><div class="particle" style="left: 63.2617%; animation-delay: 7.4303s; animation-duration: 12.1125s;"></div><div class="particle" style="left: 61.0031%; animation-delay: 0.253667s; animation-duration: 14.3031s;"></div><div class="particle" style="left: 23.8917%; animation-delay: 2.61055s; animation-duration: 12.9829s;"></div><div class="particle" style="left: 59.5232%; animation-delay: 9.57021s; animation-duration: 19.8053s;"></div><div class="particle" style="left: 24.1817%; animation-delay: 7.01024s; animation-duration: 18.7445s;"></div><div class="particle" style="left: 48.4962%; animation-delay: 0.770101s; animation-duration: 16.8834s;"></div><div class="particle" style="left: 39.3382%; animation-delay: 13.511s; animation-duration: 17.9274s;"></div><div class="particle" style="left: 1.33578%; animation-delay: 5.48888s; animation-duration: 19.3308s;"></div><div class="particle" style="left: 92.6018%; animation-delay: 8.03305s; animation-duration: 16.9895s;"></div><div class="particle" style="left: 97.5198%; animation-delay: 0.244362s; animation-duration: 13.7517s;"></div><div class="particle" style="left: 7.06728%; animation-delay: 10.42s; animation-duration: 13.3018s;"></div><div class="particle" style="left: 38.7673%; animation-delay: 9.45077s; animation-duration: 13.2621s;"></div><div class="particle" style="left: 19.8284%; animation-delay: 9.50028s; animation-duration: 11.7657s;"></div><div class="particle" style="left: 77.205%; animation-delay: 13.968s; animation-duration: 12.0941s;"></div><div class="particle" style="left: 49.7062%; animation-delay: 10.5383s; animation-duration: 14.0166s;"></div><div class="particle" style="left: 96.7444%; animation-delay: 1.08936s; animation-duration: 17.3483s;"></div><div class="particle" style="left: 15.9733%; animation-delay: 8.59627s; animation-duration: 18.3953s;"></div><div class="particle" style="left: 31.1207%; animation-delay: 0.299105s; animation-duration: 15.8375s;"></div><div class="particle" style="left: 41.1933%; animation-delay: 11.7502s; animation-duration: 19.5977s;"></div><div class="particle" style="left: 23.1637%; animation-delay: 7.53276s; animation-duration: 14.4339s;"></div><div class="particle" style="left: 94.5881%; animation-delay: 8.30885s; animation-duration: 14.5966s;"></div><div class="particle" style="left: 92.6592%; animation-delay: 7.97119s; animation-duration: 18.3165s;"></div><div class="particle" style="left: 69.0891%; animation-delay: 1.13078s; animation-duration: 11.5836s;"></div><div class="particle" style="left: 23.5705%; animation-delay: 7.46506s; animation-duration: 15.4912s;"></div><div class="particle" style="left: 28.3057%; animation-delay: 11.4231s; animation-duration: 14.2401s;"></div><div class="particle" style="left: 85.8541%; animation-delay: 3.41303s; animation-duration: 11.7777s;"></div><div class="particle" style="left: 64.8606%; animation-delay: 11.0201s; animation-duration: 16.2613s;"></div><div class="particle" style="left: 17.7875%; animation-delay: 9.55827s; animation-duration: 15.5177s;"></div><div class="particle" style="left: 96.4935%; animation-delay: 9.29664s; animation-duration: 15.7082s;"></div></div>
+
+    <div class="weather-widget">
+        <div style="font-weight: bold; margin-bottom: 5px;">village❤️</div>
+        <div style="font-size: 0.9rem;">Perfect day to explore!</div>
+    </div>
+
+    <div class="hero-section">
+        <video class="hero-video" autoplay="" muted="" loop="" playsinline="">
+            <source src="drone.mp4.mp4" type="video/mp4">
+            <!-- Fallback for browsers that don't support video -->
+            <div style="background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4); width: 100%; height: 100%;"></div>
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <h1 class="hero-title">Welcome to my village</h1>
+        <p class="hero-subtitle"></p>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;"></p>
+        <button class="start-journey" onclick="startJourney()">Let's Start</button>
+    </div>
+
+    <div class="journey-container">
+        
+        <div class="car" id="car" style="display: none;">
+            <div class="car-body">
+                <div class="wheel front"></div>
+                <div class="wheel back"></div>
+            </div>
+        </div>
+
+        <div class="place" data-side="right">
+            <div class="place-content">
+                <h2 class="place-title">🏛️ Village Temple</h2>
+                <p class="place-description">
+                    The village temple stands as a serene symbol of faith and tradition, nestled among lush greenery and quiet paths. Its ancient stone walls echo with the chants of generations, creating a timeless connection to the divine. Every morning, the temple bell rings, calling villagers to prayer and peace. Festivals bring the temple to life, with vibrant decorations, music, and shared joy. More than a place of worship, it is the heart of the village—where stories, blessings, and community spirit converge.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="temple.jpg" alt="Lingaraj Temple" class="place-image">
+        </div>
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">Village pond</h2>
+                <p class="place-description">
+                    The village pond is a tranquil haven, reflecting the sky and surrounding trees like a natural mirror. It serves as a lifeline for the community—quenching the thirst of cattle, nourishing crops, and offering a place to bathe and wash. Children splash and play along its edges, while elders sit nearby sharing stories. During monsoon, it swells with rainwater, becoming a symbol of abundance and renewal. More than water—it holds memories, rituals, and the rhythm of village life.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="pond.jpg" alt="Jagannath Temple" class="place-image">
+        </div>
+
+        <div class="place" data-side="right">
+            <div class="place-content">
+                <h2 class="place-title">Village Playground 🏏</h2>
+                <p class="place-description">
+                    The village playground is a lively space where laughter echoes and friendships bloom. Children race across the dusty field, chasing dreams with every kick of a ball or swing of a bat. In the evenings, it becomes a gathering spot for all ages—sharing stories, games, and simple joys. The old banyan tree nearby offers shade and wisdom, silently watching over generations at play. More than just a field, it’s the soul of the village’s youthful spirit and community bond.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="play.jpg" alt="Konark Sun Temple" class="place-image">
+        </div>
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">Village School</h2>
+                <p class="place-description">
+                    The village school stands as a beacon of hope, where young minds gather to learn and dream. Its modest classrooms echo with laughter, lessons, and the rustle of notebooks filled with ambition. Teachers, often pillars of the community, nurture students with patience and care. Under the shade of trees, children recite poems and solve sums, building the foundation of their future. Though simple in structure, the school holds the power to transform lives and uplift the entire village.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="school.jpg" alt="Udayagiri Caves" class="place-image">
+        </div>
+
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">Primary Health Care Of Village</h2>
+                <p class="place-description">
+                    The village primary health care center is a vital lifeline, offering basic medical services to the rural community. It provides treatment for common illnesses, vaccinations, and maternal care, often with limited resources but immense dedication. Local health workers play a crucial role, bridging the gap between modern medicine and traditional practices. During outbreaks or emergencies, the center becomes a frontline of protection and awareness. Though modest in size, its impact on the well-being of villagers is profound and far-reaching.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="hospital.jpg" alt="Dhauli Peace Pagoda" class="place-image">
+        </div>
+
+        <div class="place" data-side="right">
+            <div class="place-content">
+                <h2 class="place-title">Natural Beauty Of Village</h2>
+                <p class="place-description">
+                    The natural beauty of a village unfolds in every sunrise that paints the fields with golden light. Lush green paddy sways gently in the breeze, while birds sing melodies that echo through the quiet morning air. Narrow paths wind past ponds, mango groves, and wildflowers blooming freely. Evenings glow with soft hues as the sun dips behind distant hills, casting peace over the land. In its simplicity, the village offers a breathtaking harmony between nature and life.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="beauty.jpg" alt="Nandankanan Zoo" class="place-image">
+        </div>
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">Village Environment</h2>
+                <p class="place-description">
+                    The village environment is a peaceful blend of nature and simplicity, where fresh air and open skies soothe the soul. Trees line the dusty roads, offering shade and shelter to birds and passersby alike. Fields stretch far and wide, alive with crops and buzzing with life. The sounds of rustling leaves, flowing water, and distant cattle create a calming rural symphony. In this setting, people live in harmony with nature, nurturing and respecting the land that sustains them.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="environment.jpg" alt="Modern Bhubaneswar" class="place-image">
+        </div>
+
+        <div class="place" data-side="right">
+            <div class="place-content">
+                <h2 class="place-title">🍛 Odia Cuisine Paradise</h2>
+                <p class="place-description">
+                    Experience the divine flavors of authentic Odia cuisine! From the world-famous Pakhala Bhata (fermented rice) to sweet delicacies like Rasgulla and Chhena Poda, Bhubaneswar offers a gastronomic journey like no other. Don't miss the traditional thali at local restaurants or the street food at Unit-1 Market and Khandagiri Square.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Odia Cuisine" class="place-image">
+        </div>
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">🎭 Cultural Heritage</h2>
+                <p class="place-description">
+                    Village cultural heritage is a vibrant tapestry woven from age-old traditions, folklore, and festivals passed down through generations. From colorful dances and soulful music to hand-crafted art and rituals, each element reflects the soul of the community. Temples, shrines, and ancestral homes stand as silent witnesses to centuries of belief and craftsmanship. Seasonal fairs and ceremonies bring villagers together, celebrating unity and identity. This heritage isn’t just preserved—it’s lived daily, shaping the rhythm and spirit of village life.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                    <span class="highlight-tag"></span>
+                </div>
+            </div>
+            <img src="cultural.jpg" alt="Cultural Heritage" class="place-image">
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="fun-facts" id="funFacts">
+        <div style="font-weight: bold; margin-bottom: 8px;"></div>
+        <div id="factText" style="font-size: 0.9rem;"></div>
+    </div>
+
+    <div class="floating-elements">
+        <div class="floating-element" style="left: 10%; animation-delay: 0s;">🏛️</div>
+        <div class="floating-element" style="left: 20%; animation-delay: 5s;">🌺</div>
+        <div class="floating-element" style="left: 70%; animation-delay: 10s;">🕉️</div>
+        <div class="floating-element" style="left: 80%; animation-delay: 15s;">🎭</div>
+        <div class="floating-element" style="left: 30%; animation-delay: 8s;">🦚</div>
+        <div class="floating-element" style="left: 60%; animation-delay: 12s;">🌸</div>
+        <div class="floating-element" style="left: 45%; animation-delay: 18s;">🐅</div>
+        <div class="floating-element" style="left: 85%; animation-delay: 3s;">☀️</div>
+        <div class="floating-element" style="left: 15%; animation-delay: 22s;">🍛</div>
+        <div class="floating-element" style="left: 75%; animation-delay: 7s;">💕</div>
+    </div>
+
+    <script>
+        const car = document.getElementById('car');
+        const progressFill = document.getElementById('progressFill');
+        const places = document.querySelectorAll('.place');
+        const journeyContainer = document.querySelector('.journey-container');
+        const funFacts = document.getElementById('funFacts');
+        const factText = document.getElementById('factText');
+        
+        let currentDirection = 1;
+        let lastScrollY = 0;
+
+        // Fun facts about Bhubaneswar
+        const facts = [
+            
+        ];
+
+        let currentFactIndex = 0;
+
+        // Create particles
+        function createParticles() {
+            const particleContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particleContainer.appendChild(particle);
+            }
+        }
+
+        function startJourney() {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        function updateCarPosition() {
+            const scrollY = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const heroHeight = windowHeight;
+            
+            // Only show car after hero section
+            if (scrollY <= heroHeight * 0.8) {
+                car.style.display = 'none';
+                return;
+            }
+            
+            car.style.display = 'block';
+            
+            const journeyScrollY = scrollY - heroHeight;
+            const journeyHeight = journeyContainer.offsetHeight - windowHeight;
+            const progress = Math.min(Math.max(journeyScrollY / journeyHeight, 0), 1);
+            
+            // Update progress bar
+            progressFill.style.height = `${progress * 100}%`;
+            
+            // Calculate car position with enhanced curves
+            const windowWidth = window.innerWidth;
+            const centerX = windowWidth / 2;
+            const amplitude = Math.min(windowWidth * 0.4, 400);
+            
+            // Enhanced curve system for more natural movement
+            const totalCurves = 6;
+            const curveProgress = progress * totalCurves;
+            const currentCurve = Math.floor(curveProgress);
+            const curvePosition = curveProgress - currentCurve;
+            
+            // Create different curve types for variety
+            let xOffset;
+            if (currentCurve % 3 === 0) {
+                xOffset = Math.sin(curvePosition * Math.PI) * amplitude;
+            } else if (currentCurve % 3 === 1) {
+                xOffset = Math.cos(curvePosition * Math.PI) * amplitude * 0.8;
+            } else {
+                xOffset = Math.sin(curvePosition * Math.PI * 2) * amplitude * 0.6;
+            }
+            
+            const carX = centerX + xOffset - 60;
+            const carY = heroHeight + (journeyScrollY * 0.9);
+            
+            // Enhanced car rotation and direction
+            const derivative = Math.cos(curvePosition * Math.PI) * totalCurves;
+            const rotationAmount = Math.atan(derivative / 10) * (180 / Math.PI);
+            
+            let scaleX = 1;
+            if (Math.abs(derivative) > 0.5) {
+                scaleX = derivative > 0 ? 1 : -1;
+            }
+            
+            // Smooth car movement with enhanced effects
+            car.style.transform = `translate(${carX}px, ${carY}px) scaleX(${scaleX}) rotate(${rotationAmount * scaleX}deg)`;
+            
+            // Show/hide places with improved timing
+            places.forEach((place, index) => {
+                const placeTop = place.offsetTop;
+                const placeHeight = place.offsetHeight;
+                const placeCenter = placeTop + placeHeight / 2;
+                const carCenter = carY + 30;
+                
+                const content = place.querySelector('.place-content');
+                const distanceFromCar = Math.abs(carCenter - placeCenter);
+                const triggerDistance = windowHeight * 0.5;
+                
+                if (distanceFromCar < triggerDistance) {
+                    content.classList.add('visible');
+                    
+                    // Show fun facts when reaching certain places
+                    if (index % 3 === 0 && !funFacts.classList.contains('show')) {
+                        showFunFact();
+                    }
+                } else {
+                    content.classList.remove('visible');
+                }
+            });
+        }
+
+        function showFunFact() {
+            factText.textContent = facts[currentFactIndex];
+            funFacts.classList.add('show');
+            
+            setTimeout(() => {
+                funFacts.classList.remove('show');
+                currentFactIndex = (currentFactIndex + 1) % facts.length;
+            }, 4000);
+        }
+
+        // Optimized scroll handling
+        let ticking = false;
+        
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateCarPosition();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestTick, { passive: true });
+
+        // Enhanced hover effects
+        places.forEach((place, index) => {
+            const image = place.querySelector('.place-image');
+            const content = place.querySelector('.place-content');
+            const title = place.querySelector('.place-title');
+            
+            place.addEventListener('mouseenter', () => {
+                image.style.transform = 'scale(1.08) rotate(3deg)';
+                content.style.transform = 'translateY(-8px) scale(1.02)';
+                title.style.textShadow = '0 0 30px rgba(255,255,255,0.8), 3px 3px 8px rgba(0,0,0,0.6)';
+            });
+            
+            place.addEventListener('mouseleave', () => {
+                image.style.transform = 'scale(1) rotate(0deg)';
+                content.style.transform = 'translateY(0) scale(1)';
+                title.style.textShadow = '3px 3px 8px rgba(0,0,0,0.6)';
+            });
+        });
+
+        // Enhanced car speed effects
+        let scrollTimeout;
+        let isScrolling = false;
+        
+        window.addEventListener('scroll', () => {
+            const carBody = car.querySelector('.car-body');
+            const wheels = car.querySelectorAll('.wheel');
+            
+            if (!isScrolling) {
+                isScrolling = true;
+                carBody.style.animation = 'carBounce 0.4s ease-in-out infinite';
+                wheels.forEach(wheel => {
+                    wheel.style.animation = 'wheelSpin 0.2s linear infinite';
+                });
+            }
+            
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                isScrolling = false;
+                carBody.style.animation = 'carBounce 2s ease-in-out infinite';
+                wheels.forEach(wheel => {
+                    wheel.style.animation = 'wheelSpin 0.8s linear infinite';
+                });
+            }, 150);
+        }, { passive: true });
+
+        // Initialize everything
+        window.addEventListener('load', () => {
+            createParticles();
+            updateCarPosition();
+            
+            // Show first fun fact after a delay
+            setTimeout(() => {
+                showFunFact();
+            }, 3000);
+        });
+
+        // Add scroll-to-top functionality
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Add touch support for mobile
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        window.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartY - touchEndY;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe up - continue scrolling down
+                    window.scrollBy({ top: window.innerHeight * 0.3, behavior: 'smooth' });
+                } else {
+                    // Swipe down - scroll up
+                    window.scrollBy({ top: -window.innerHeight * 0.3, behavior: 'smooth' });
+                }
+            }
+        }
+
+        // Add intersection observer for better performance
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '50px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'translateY(0) scale(1)';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all place content for smoother animations
+        document.querySelectorAll('.place-content').forEach(content => {
+            observer.observe(content);
+        });
+    </script>
+
+</body></html>
